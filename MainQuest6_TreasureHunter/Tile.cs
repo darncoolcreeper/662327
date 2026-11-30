@@ -9,9 +9,9 @@ namespace MainQuest6_TreasureHunter
 {
     public class Tile
     {
-        public Rectangle outlineRectangle;
-        public Color outlineColor;
-        public Rectangle inFillRectangle;
-        public Color inFillColor;
+        public Rectangle OutLineRectangle;
+        public Color OutLineColour;
+        public Rectangle InFillRectangle;
+        public Color InFillColour;
     }
 }

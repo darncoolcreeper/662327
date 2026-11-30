@@ -8,7 +8,9 @@ namespace MainQuest6_TreasureHunter
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        public Texture2D _whitePixelTexture;
 
+        public TileMap tileMap;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -19,6 +21,10 @@ namespace MainQuest6_TreasureHunter
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            _whitePixelTexture = new Texture2D(GraphicsDevice, 1, 1);
+            _whitePixelTexture.SetData(new Color[] { Color.White });
+
+            tileMap = new TileMap(10, 10, _whitePixelTexture);
 
             base.Initialize();
         }
@@ -44,7 +50,11 @@ namespace MainQuest6_TreasureHunter
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            // TODO: Add your drawing code here
+            _spriteBatch.Begin();
+
+            tileMap.Draw(_spriteBatch);
+
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
