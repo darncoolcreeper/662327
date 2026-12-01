@@ -84,6 +84,8 @@ namespace MainQuest6_TreasureHunter
             Tile tile = Tiles[column, row];
 
             tile.Type = type;
+
+            UpdateDistances();
         }
 
         
@@ -138,6 +140,28 @@ namespace MainQuest6_TreasureHunter
 
             
 
+        }
+
+        public void UpdateDistances()
+        {
+            List<(int, int)> foodLocations = new List<(int, int)>();
+
+            for (int i = 0; i < Columns; i++)
+                for (int j = 0; j < Rows; j++)
+                    if (Tiles[i, j].Type == TileType.FOOD)
+                        foodLocations.Add((i, j));
+
+            // Reset all distances
+            for (int i = 0; i < Columns; i++)
+                for (int j = 0; j < Rows; j++)
+                    Tiles[i, j].DistanceToFood = int.MaxValue;
+
+            //ClearPath();
+
+            foreach ((int, int) foodLocation in foodLocations)
+            {
+                AddFood(foodLocation.Item1, foodLocation.Item2);
+            }
         }
 
     }
