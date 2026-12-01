@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -37,8 +38,11 @@ namespace MainQuest6_TreasureHunter
                 for (int j = 0; j < Rows; j++, currentY += tileSize + tileBorder * 2)
                 {
                     Tiles[i, j] = new Tile();
+
+                    Tiles[i, j].DistanceToFood = int.MaxValue;
                     Tiles[i, j].OutLineColour = Color.Black;
                     //Tiles[i, j].InFillColour = Color.White;
+
                     Tiles[i, j].OutLineRectangle = new Rectangle(currentX, currentY, tileSize + tileBorder * 2, tileSize + tileBorder * 2);
                     Tiles[i, j].InFillRectangle = new Rectangle(currentX + tileBorder, currentY + tileBorder, tileSize, tileSize);
                     Tiles[i, j].Type = TileType.EMPTY;
@@ -51,6 +55,7 @@ namespace MainQuest6_TreasureHunter
 
         public void Draw(SpriteBatch spriteBatch)
         {
+            
             for (int i = 0; i < Columns; i++)
             {
                 for (int j = 0; j < Rows; j++)
@@ -91,6 +96,48 @@ namespace MainQuest6_TreasureHunter
         private bool ValidTile(int col, int row)
         {
             return !InvalidTile(col, row);
+        }
+
+        public void AddFood(int column, int row)
+        {
+            if (InvalidTile(column, row))
+                return;
+            // Breadth first search
+
+            var queue = new Queue<(int x, int y)>();
+            queue.Enqueue((column, row));
+            Tiles[column, row].DistanceToFood = 0;
+
+            int[] dx = { 0, 1, 0, -1 };
+            int[] dy = { -1, 0, 1, 0 };
+
+            while (queue.Count > 0)
+            {
+                var (x, y) = queue.Dequeue();
+                float currentDistance = Tiles[x, y].DistanceToFood;
+
+                for (int dir = 0; dir < 4; dir++)
+                {
+                    int nx = x + dx[dir];
+                    int ny = y + dy[dir];
+
+                    if (ValidTile(nx, ny))
+                    {
+                        Tile neighbour = Tiles[nx, ny];
+                        if (neighbour.Type != TileType.WALL)
+                        {
+                            if (neighbour.DistanceToFood > currentDistance + 1)
+                            {
+                                neighbour.DistanceToFood = currentDistance + 1;
+                                queue.Enqueue((nx, ny));
+                            }
+                        }
+                    }
+                }
+            }
+
+            
+
         }
 
     }

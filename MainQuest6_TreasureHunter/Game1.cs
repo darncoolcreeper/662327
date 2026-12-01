@@ -53,6 +53,13 @@ namespace MainQuest6_TreasureHunter
                 if (Keyboard.GetState().IsKeyDown(Keys.F))
                 {
                     tileMap.ChangeType(Mouse.GetState().Position, TileType.FOOD);
+                    Point mouse = Mouse.GetState().Position;
+
+                    int column = mouse.X / 12;
+                    int row = mouse.Y / 12;
+
+                    tileMap.AddFood(column, row);
+                    
                 }
 
             }
