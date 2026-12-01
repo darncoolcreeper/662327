@@ -14,7 +14,7 @@ namespace MainQuest6_TreasureHunter
 
         private int Columns => Tiles.GetLength(0);
         private int Rows => Tiles.GetLength(1);
-        private int Size => 12;
+        private int Size;
 
         private Texture2D _whitePixelTexture;
 
@@ -26,7 +26,10 @@ namespace MainQuest6_TreasureHunter
             _whitePixelTexture = texture;
 
             int tileSize = 10;
+            
             int tileBorder = 1;
+
+            Size = tileSize + tileBorder * 2;
 
             int currentX = 0, currentY = 0;
             for (int i = 0; i < Columns; i++, currentX += tileSize + tileBorder * 2)
@@ -35,9 +38,10 @@ namespace MainQuest6_TreasureHunter
                 {
                     Tiles[i, j] = new Tile();
                     Tiles[i, j].OutLineColour = Color.Black;
-                    Tiles[i, j].InFillColour = Color.White;
+                    //Tiles[i, j].InFillColour = Color.White;
                     Tiles[i, j].OutLineRectangle = new Rectangle(currentX, currentY, tileSize + tileBorder * 2, tileSize + tileBorder * 2);
                     Tiles[i, j].InFillRectangle = new Rectangle(currentX + tileBorder, currentY + tileBorder, tileSize, tileSize);
+                    Tiles[i, j].Type = TileType.EMPTY;
                 }
                 currentY = 0;
             }
@@ -62,6 +66,31 @@ namespace MainQuest6_TreasureHunter
                     spriteBatch.Draw(_whitePixelTexture, Tiles[i, j].InFillRectangle, Tiles[i, j].InFillColour);
                 }
             }
+        }
+
+        public void ChangeType(Point point, TileType type)
+        {
+            int column = point.X / Size;
+            int row = point.Y / Size;
+
+            if (InvalidTile(column, row))
+                return;
+
+            Tile tile = Tiles[column, row];
+
+            tile.Type = type;
+        }
+
+        
+
+        private bool InvalidTile(int col, int row)
+        {
+            return col < 0 || col >= Columns || row < 0 || row >= Rows;
+        }
+
+        private bool ValidTile(int col, int row)
+        {
+            return !InvalidTile(col, row);
         }
 
     }

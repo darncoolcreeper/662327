@@ -11,6 +11,8 @@ namespace MainQuest6_TreasureHunter
         public Texture2D _whitePixelTexture;
 
         public TileMap tileMap;
+
+        
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -24,7 +26,7 @@ namespace MainQuest6_TreasureHunter
             _whitePixelTexture = new Texture2D(GraphicsDevice, 1, 1);
             _whitePixelTexture.SetData(new Color[] { Color.White });
 
-            tileMap = new TileMap(10, 10, _whitePixelTexture);
+            tileMap = new TileMap(60, 35, _whitePixelTexture);
 
             base.Initialize();
         }
@@ -42,7 +44,18 @@ namespace MainQuest6_TreasureHunter
                 Exit();
 
             // TODO: Add your update logic here
+            //if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            {
+                if (Keyboard.GetState().IsKeyDown(Keys.W))
+                {
+                    tileMap.ChangeType(Mouse.GetState().Position, TileType.WALL);
+                }
+                if (Keyboard.GetState().IsKeyDown(Keys.F))
+                {
+                    tileMap.ChangeType(Mouse.GetState().Position, TileType.FOOD);
+                }
 
+            }
             base.Update(gameTime);
         }
 
