@@ -61,6 +61,10 @@ namespace MainQuest6_TreasureHunter
                     tileMap.AddFood(column, row);
                     
                 }
+                if (Keyboard.GetState().IsKeyDown(Keys.E))
+                {
+                    tileMap.FindNewPath(Mouse.GetState().Position);
+                }
 
             }
             base.Update(gameTime);
