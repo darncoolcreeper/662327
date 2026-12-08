@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="BossBattle/BossBattle.csproj" Id="072e57e4-607e-4cb1-bef8-a155f5b43481" />
   <Project Path="MainQuest1-ClosestToTen/MainQuest1-ClosestToTen.csproj" />
   <Project Path="MainQuest2_SuperStroop/MainQuest2_SuperStroop.csproj" Id="4237d4e1-fba7-4954-af1e-a5cf06d2887c" />
   <Project Path="MainQuest3_AztecDeflect/MainQuest3_AztecDeflect.csproj" Id="ba2dd6c9-698d-4e71-a3ce-ff73d2d3ab0c" />
