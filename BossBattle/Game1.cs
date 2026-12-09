@@ -13,6 +13,9 @@ namespace BossBattle
         public SceneManager _sceneManager;
         public SpriteFont titleFont;
         public Color _backgroundColour = Color.CornflowerBlue;
+        public Texture2D textures;
+
+        public Player player;
 
         public Game1()
         {
@@ -26,6 +29,9 @@ namespace BossBattle
             // TODO: Add your initialization logic here
             _sceneManager = new SceneManager();
             _sceneManager.ChangeScene(new FlashScene(this, 3.0f));
+            textures = Content.Load<Texture2D>("textures");
+
+            player = new Player(new Vector2(100, 100));
 
             base.Initialize();
         }
@@ -100,7 +106,23 @@ namespace BossBattle
                         _sceneManager.ChangeScene(new PauseScene(this));
                     }
 
-
+                    //if(Keyboard.GetState().IsKeyDown(Keys.W))
+                    //{
+                    //    player.Position += new Vector2(0, -5);
+                    //}
+                    //if(Keyboard.GetState().IsKeyDown(Keys.S))
+                    //{
+                    //    player.Position += new Vector2(0, 5);
+                    //}
+                    //if(Keyboard.GetState().IsKeyDown(Keys.A))
+                    //{
+                    //    player.Position += new Vector2(-5, 0);
+                    //}
+                    //if(Keyboard.GetState().IsKeyDown(Keys.D))
+                    //{
+                    //    player.Position += new Vector2(5, 0);
+                    //}
+                    player.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
 
                     base.Update(gameTime);
@@ -134,8 +156,12 @@ namespace BossBattle
 
                     _spriteBatch.Begin();
 
-                    
+                   
+                    Rectangle r = new Rectangle((int)(player._circle.Centre.X - player._circle.radius), (int)(player._circle.Centre.Y - player._circle.radius), (int)player._circle.radius * 2, (int)player._circle.radius * 2);
 
+                    _spriteBatch.Draw(textures, r, new Rectangle(256, 0, 256, 256), Color.White);
+
+                    
                     _spriteBatch.End();
                     base.Draw(gameTime);
                     break;
