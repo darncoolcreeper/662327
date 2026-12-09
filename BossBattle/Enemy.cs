@@ -1,4 +1,5 @@
-﻿using MGGameLibrary.Shapes;
+﻿using MGGameLibrary;
+using MGGameLibrary.Shapes;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -10,11 +11,12 @@ namespace BossBattle
 {
     public class Enemy
     {
+        public FiniteStateMachine<EnemyState, IStateTransition> fsm { get; private set; }
         public Circle _circle;
 
         private const float SPEED = 50f;
 
-        
+        public bool seenPlayer = false;
 
 
         public Enemy(Vector2 position)
