@@ -25,6 +25,7 @@ namespace BossBattle
         {
             // TODO: Add your initialization logic here
             _sceneManager = new SceneManager();
+            _sceneManager.ChangeScene(new FlashScene(this, 3.0f));
 
             base.Initialize();
         }
@@ -85,10 +86,21 @@ namespace BossBattle
                         
                     }
                     break;
+                case PauseScene pauseScene:
+                    pauseScene.Update(gameTime);
+                    if (Keyboard.GetState().IsKeyDown(Keys.R))
+                    {
+                        _sceneManager.ChangeScene(new TitleScene("Boss Battle", this));
+                        
+                    }
+                    break;
                 default:
+                    if(Keyboard.GetState().IsKeyDown(Keys.P))
+                    {
+                        _sceneManager.ChangeScene(new PauseScene(this));
+                    }
 
 
-                    
 
 
                     base.Update(gameTime);

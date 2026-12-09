@@ -147,8 +147,21 @@ namespace MainQuest4_DragonDrop
                         score = (int)_elapsedTime;
                     }
                     break;
+                case PauseScene pauseScene:
+                    pauseScene.Update(gameTime);
+                    if (Keyboard.GetState().IsKeyDown(Keys.R))
+                    {
+
+                        _sceneManager.CurrentScene = null;
+
+                    }
+                    break;
                 default:
 
+                    if (Keyboard.GetState().IsKeyDown(Keys.P))
+                    {
+                        _sceneManager.ChangeScene(new PauseScene(this));
+                    }
 
                     _elapsedTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
@@ -232,6 +245,9 @@ namespace MainQuest4_DragonDrop
                     break;
                 case GameOverScreen gameOverScene:
                     gameOverScene.Draw(gameTime, _spriteBatch);
+                    break;
+                case PauseScene pauseScene:
+                    pauseScene.Draw(gameTime, _spriteBatch);
                     break;
                 default:
                     GraphicsDevice.Clear(_backgroundColour);
