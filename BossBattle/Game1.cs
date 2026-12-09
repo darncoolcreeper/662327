@@ -90,8 +90,8 @@ namespace BossBattle
                     pauseScene.Update(gameTime);
                     if (Keyboard.GetState().IsKeyDown(Keys.R))
                     {
-                        _sceneManager.ChangeScene(new TitleScene("Boss Battle", this));
-                        
+                        _sceneManager.CurrentScene = null;
+
                     }
                     break;
                 default:
