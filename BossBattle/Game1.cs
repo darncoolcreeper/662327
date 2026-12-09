@@ -23,7 +23,12 @@ namespace BossBattle
 
         public List<Rectangle> obstacles;
 
+        public float health = 100f;
 
+        const int HEALTH_BAR_WIDTH = 300;
+        const int HEALTH_BAR_HEIGHT = 30;
+
+        public Texture2D _whitePixelTexture;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -37,6 +42,8 @@ namespace BossBattle
             _sceneManager = new SceneManager();
             _sceneManager.ChangeScene(new FlashScene(this, 3.0f));
             textures = Content.Load<Texture2D>("textures");
+            _whitePixelTexture = new Texture2D(GraphicsDevice, 1, 1);
+            _whitePixelTexture.SetData(new Color[] { Color.White });
 
             player = new Player(new Vector2(100, 100));
             enemy = new Enemy(new Vector2(300, 300));
@@ -119,8 +126,12 @@ namespace BossBattle
                     {
                         _sceneManager.ChangeScene(new PauseScene(this));
                     }
+                    if(Keyboard.GetState().IsKeyDown(Keys.Q))
+                    {
+                        health--;
+                    }
 
-                    
+
                     player.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
                     enemy.Update(player, (float)gameTime.ElapsedGameTime.TotalSeconds);
 
@@ -161,10 +172,27 @@ namespace BossBattle
                         _spriteBatch.Draw(textures, obstacles[i], new Rectangle(0, 256, 256, 256), Color.White);
                     }
 
+
+
                     Rectangle r = new Rectangle((int)(player._circle.Centre.X - player._circle.radius), (int)(player._circle.Centre.Y - player._circle.radius), (int)player._circle.radius * 2, (int)player._circle.radius * 2);
                     Rectangle r2 = new Rectangle((int)(enemy._circle.Centre.X - enemy._circle.radius), (int)(enemy._circle.Centre.Y - enemy._circle.radius), (int)enemy._circle.radius * 2, (int)enemy._circle.radius * 2);
                     _spriteBatch.Draw(textures, r, new Rectangle(256, 0, 256, 256), Color.White);
                     _spriteBatch.Draw(textures, r2, new Rectangle(512, 0, 256, 256), Color.White);
+
+
+                    _spriteBatch.DrawString(titleFont, "Health: ", new Vector2(10, 10), Color.White);
+
+                    //draw a black rectangle top middle of screen.
+
+                    Rectangle borderRect = new Rectangle((GraphicsDevice.Viewport.Width - HEALTH_BAR_WIDTH) / 2, 20, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT);
+
+                    _spriteBatch.Draw(_whitePixelTexture, borderRect, Color.Black);
+
+                    float healthPercent = health / 100f;
+
+                    Rectangle fillRect = new Rectangle(borderRect.X + 2, borderRect.Y + 2, (int)((HEALTH_BAR_WIDTH - 4) * healthPercent), HEALTH_BAR_HEIGHT - 4);
+
+                    _spriteBatch.Draw(_whitePixelTexture, fillRect, Color.Red);
 
                     _spriteBatch.End();
                     base.Draw(gameTime);
