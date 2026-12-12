@@ -46,7 +46,7 @@ namespace BossBattle
             _whitePixelTexture.SetData(new Color[] { Color.White });
 
             player = new Player(new Vector2(100, 100));
-            enemy = new Enemy(new Vector2(300, 300));
+            enemy = new Enemy(new Vector2(300, 300), player);
 
             obstacles = new List<Rectangle>
             {
