@@ -27,5 +27,10 @@ namespace BossBattle
 
             Enemy._circle.Position += direction * Enemy.SPEED * seconds;
         }
+
+        public override void OnEnter()
+        {
+            Enemy.game._backgroundColour = Color.CornflowerBlue;
+        }
     }
 }

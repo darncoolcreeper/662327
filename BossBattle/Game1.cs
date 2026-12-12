@@ -46,7 +46,7 @@ namespace BossBattle
             _whitePixelTexture.SetData(new Color[] { Color.White });
 
             player = new Player(new Vector2(100, 100));
-            enemy = new Enemy(new Vector2(300, 300), player);
+            enemy = new Enemy(new Vector2(300, 300), player, this);
 
             obstacles = new List<Rectangle>
             {
@@ -134,6 +134,7 @@ namespace BossBattle
 
                     player.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
                     enemy.Update(player, (float)gameTime.ElapsedGameTime.TotalSeconds);
+                    
 
 
                     base.Update(gameTime);
@@ -193,6 +194,16 @@ namespace BossBattle
                     Rectangle fillRect = new Rectangle(borderRect.X + 2, borderRect.Y + 2, (int)((HEALTH_BAR_WIDTH - 4) * healthPercent), HEALTH_BAR_HEIGHT - 4);
 
                     _spriteBatch.Draw(_whitePixelTexture, fillRect, Color.Red);
+
+                    _spriteBatch.Draw(
+    _whitePixelTexture,
+    new Rectangle(
+        (int)enemy.ChasePathTarget.X - 5,
+        (int)enemy.ChasePathTarget.Y - 5,
+        10,
+        10),
+    Color.Yellow);
+
 
                     _spriteBatch.End();
                     base.Draw(gameTime);
