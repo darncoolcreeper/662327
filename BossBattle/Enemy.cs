@@ -14,7 +14,7 @@ namespace BossBattle
         public FiniteStateMachine<EnemyState, IStateTransition> fsm { get; private set; }
         public Circle _circle;
 
-        private const float SPEED = 50f;
+        public const float SPEED = 50f;
 
         public bool seenPlayer = false;
 

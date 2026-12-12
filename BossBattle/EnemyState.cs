@@ -25,9 +25,10 @@ namespace BossBattle
             
         }
 
-        public void OnUpdate(float seconds)
+        public virtual void OnUpdate(float seconds)
         {
             
         }
+
     }
 }
