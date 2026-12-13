@@ -1,8 +1,10 @@
-﻿using MGGameLibrary.Scenes;
+﻿using MGGameLibrary;
+using MGGameLibrary.Scenes;
 using MGGameLibrary.Shapes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
 
@@ -29,6 +31,10 @@ namespace BossBattle
         const int HEALTH_BAR_HEIGHT = 30;
 
         public Texture2D _whitePixelTexture;
+
+        public List<PathNode> pathNodes;
+
+        public SparseGraph<PathNode, PathEdge> PathGraph;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -54,6 +60,94 @@ namespace BossBattle
                 new Rectangle(400, 300, 150, 30),
                 new Rectangle(600, 100, 80, 40)
             };
+
+            pathNodes = new List<PathNode>
+            {
+                
+                ////top left corners
+                //new PathNode(new Vector2(200, 150)),
+                //new PathNode(new Vector2(400, 300)),
+                //new PathNode(new Vector2(600, 100)), 
+
+                ////top right corners
+                //new PathNode(new Vector2(300, 150)),
+                //new PathNode(new Vector2(550, 300)),
+                //new PathNode(new Vector2(680, 100)),
+
+                ////bottom left corners
+                //new PathNode(new Vector2(200, 170)),
+                //new PathNode(new Vector2(400, 330)),
+                //new PathNode(new Vector2(600, 140)),
+
+                ////bottom right corners
+                //new PathNode(new Vector2(300, 170)),
+                //new PathNode(new Vector2(550, 330)),
+                //new PathNode(new Vector2(680, 140)),
+
+                //20 pixels away from the obstacles
+
+                //top left corners
+                new PathNode(new Vector2(180, 120)),
+                new PathNode(new Vector2(380, 270)),
+                new PathNode(new Vector2(580, 70)),
+
+                //top right corners
+                new PathNode(new Vector2(320, 120)),
+                new PathNode(new Vector2(570, 270)),
+                new PathNode(new Vector2(700, 70)),
+
+                //bottom left corners
+                new PathNode(new Vector2(180, 200)),
+                new PathNode(new Vector2(380, 360)),
+                new PathNode(new Vector2(580, 170)),
+
+                //bottom right corners
+                new PathNode(new Vector2(320, 200)),
+                new PathNode(new Vector2(570, 360)),
+                new PathNode(new Vector2(700, 170))
+            };
+
+            PathGraph = new SparseGraph<PathNode, PathEdge>();
+
+            //obstacle 1
+
+            ConnectNodes(0, 3);
+            ConnectNodes(3, 9);
+            ConnectNodes(9, 6);
+            ConnectNodes(6, 0);
+
+            //connections between obstacle 1 and obstacle 2
+
+            ConnectNodes(3, 4);
+            ConnectNodes(9, 7);
+            ConnectNodes(9, 1);
+            ConnectNodes(3, 1);
+
+            //Obstacle 2
+
+            ConnectNodes(1, 4);
+            ConnectNodes(4, 10);
+            ConnectNodes(10, 7);
+            ConnectNodes(7, 1);
+
+            //obstacle 3
+
+            ConnectNodes(2, 5);
+            ConnectNodes(5, 11);
+            ConnectNodes(11, 8);
+            ConnectNodes(8, 2);
+
+
+
+
+            //PathGraph.AddEdge(pathNodes[0], new PathEdge(Vector2.Distance(pathNodes[0].Position, pathNodes[3].Position)), pathNodes[3]);
+            //PathGraph.AddEdge(pathNodes[3], new PathEdge(Vector2.Distance(pathNodes[0].Position, pathNodes[3].Position)), pathNodes[0]);
+
+
+
+
+
+
             base.Initialize();
         }
 
@@ -172,7 +266,10 @@ namespace BossBattle
                     {
                         _spriteBatch.Draw(textures, obstacles[i], new Rectangle(0, 256, 256, 256), Color.White);
                     }
-
+                    foreach (PathNode node in pathNodes)
+                    {
+                        _spriteBatch.Draw(_whitePixelTexture, new Rectangle((int)node.Position.X - 3, (int)node.Position.Y - 3, 6, 6), Color.Yellow);
+                    }
 
 
                     Rectangle r = new Rectangle((int)(player._circle.Centre.X - player._circle.radius), (int)(player._circle.Centre.Y - player._circle.radius), (int)player._circle.radius * 2, (int)player._circle.radius * 2);
@@ -195,14 +292,13 @@ namespace BossBattle
 
                     _spriteBatch.Draw(_whitePixelTexture, fillRect, Color.Red);
 
-                    _spriteBatch.Draw(
-    _whitePixelTexture,
-    new Rectangle(
-        (int)enemy.ChasePathTarget.X - 5,
-        (int)enemy.ChasePathTarget.Y - 5,
-        10,
-        10),
-    Color.Yellow);
+                    foreach (PathNode node in pathNodes)
+                    {
+                        foreach ((PathEdge edge, PathNode neighbour) in PathGraph.GetEdges(node))
+                        {
+                            DrawLine(node.Position, neighbour.Position, Color.Yellow);
+                        }
+                    }
 
 
                     _spriteBatch.End();
@@ -211,6 +307,34 @@ namespace BossBattle
             }
 
             base.Draw(gameTime);
+        }
+        private void ConnectNodes(int a, int b)
+        {
+            float cost = Vector2.Distance(pathNodes[a].Position, pathNodes[b].Position);
+
+            PathGraph.AddEdge(pathNodes[a], new PathEdge(cost), pathNodes[b]);
+
+            PathGraph.AddEdge(pathNodes[b], new PathEdge(cost), pathNodes[a]);
+        }
+
+        public void DrawLine(Vector2 start, Vector2 end, Color colour, float thickness = 2f)
+        {
+            Vector2 edge = end - start;
+
+            float angle = (float)Math.Atan2(edge.Y, edge.X);
+
+            float length = edge.Length();
+
+            _spriteBatch.Draw(
+                _whitePixelTexture,
+                start,
+                null,
+                colour,
+                angle,
+                Vector2.Zero,
+                new Vector2(length, thickness),
+                SpriteEffects.None,
+                0f);
         }
     }
 }

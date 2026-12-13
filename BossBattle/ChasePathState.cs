@@ -13,7 +13,8 @@ namespace BossBattle
 
         public Vector2 targetPoint;
 
-        public List<Vector2> path;
+        public List<PathNode> path;
+        private int currentNodeIndex;
 
         public ChasePathState(Enemy enemy, Player player) : base(enemy)
         {
@@ -34,18 +35,47 @@ namespace BossBattle
              
 
             Enemy._circle.Position += direction * Enemy.SPEED * seconds;
+
+            if (Vector2.Distance(Enemy._circle.Centre, targetPoint) < 5f)
+            {
+                currentNodeIndex++;
+
+                if (currentNodeIndex < path.Count)
+                {
+                    targetPoint = path[currentNodeIndex].Position;
+                }
+            }
+
+
+
+
         }
 
         public override void OnEnter()
         {
-            Rectangle obstacle = Enemy.game.obstacles[0];
+            //Rectangle? obstacle = Enemy.GetBlockingObstacle(player);
 
-            targetPoint = new Vector2(obstacle.Right + 30, obstacle.Bottom + 30);
+            //if (obstacle == null)
+            //{
+            //    return;
+            //}
+            PathNode enemyNode = Enemy.GetClosestNode(Enemy._circle.Centre, Enemy.game.pathNodes);
+
+            PathNode playerNode = Enemy.GetClosestNode(player._circle.Centre, Enemy.game.pathNodes);
+
+            path = Enemy.FindPath(enemyNode, playerNode);
+
+            currentNodeIndex = 0;
+
+            targetPoint = path[0].Position;
+            
+
+            Enemy.ChasePathTarget = targetPoint;
 
 
             Enemy.game._backgroundColour = Color.DarkRed;
 
-            Enemy.ChasePathTarget = targetPoint;
+            
         }
     }
 }

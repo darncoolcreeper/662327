@@ -20,6 +20,63 @@ namespace BossBattle
         public bool seenPlayer = false;
         public Vector2 ChasePathTarget { get; set; }
         public Game1 game;
+
+        public List<PathNode> FindPath(PathNode start, PathNode goal)
+        {
+            List<PathNode> path = new();
+
+            path.Add(start);
+
+            PathNode current = start;
+
+            while (current != goal)
+            {
+                var edges =
+                    game.PathGraph.GetEdges(current);
+
+                if (edges.Count == 0)
+                {
+                    break;
+                }
+
+                PathNode bestNode = current;
+
+                float bestDistance =
+                    Vector2.Distance(
+                        current.Position,
+                        goal.Position);
+
+                foreach ((PathEdge edge,
+                          PathNode neighbour) in edges)
+                {
+                    float distance =
+                        Vector2.Distance(
+                            neighbour.Position,
+                            goal.Position);
+
+                    if (distance < bestDistance)
+                    {
+                        bestDistance = distance;
+                        bestNode = neighbour;
+                    }
+                }
+
+                if (bestNode == current)
+                {
+                    break;
+                }
+
+                path.Add(bestNode);
+
+                current = bestNode;
+            }
+
+            return path;
+        }
+
+
+
+
         public Enemy(Vector2 position, Player player, Game1 game)
         {
             this.game = game;
@@ -100,6 +157,88 @@ namespace BossBattle
 
             return ua >= 0f && ua <= 1f &&
                    ub >= 0f && ub <= 1f;
+        }
+
+        public Vector2 GetBestCorner(Rectangle obstacle)
+        {
+            Vector2[] corners =
+            {
+                new Vector2(obstacle.Left, obstacle.Top),
+                new Vector2(obstacle.Right, obstacle.Top),
+                new Vector2(obstacle.Left, obstacle.Bottom),
+                new Vector2(obstacle.Right, obstacle.Bottom)
+            };
+
+            Vector2 bestCorner = corners[0];
+            float bestDistance = Vector2.Distance(_circle.Centre, corners[0]);
+
+            for (int i = 1; i < corners.Length; i++)
+            {
+                float distance = Vector2.Distance(_circle.Centre, corners[i]);
+
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    bestCorner = corners[i];
+                }
+            }
+
+            return bestCorner;
+        }
+
+        public Rectangle? GetBlockingObstacle(Player player)
+        {
+            LineSegment sightLine = new LineSegment(_circle.Centre, player._circle.Centre);
+
+            foreach (Rectangle obstacle in game.obstacles)
+            {
+                if (LineIntersectsRectangle(sightLine, obstacle))
+                {
+                    return obstacle;
+                }
+            }
+
+            return null;
+        }
+
+        public PathNode GetClosestNode(List<PathNode> nodes)
+        {
+            PathNode closest = nodes[0];
+
+            float closestDistance = Vector2.Distance(_circle.Centre, nodes[0].Position);
+
+            foreach (PathNode node in nodes)
+            {
+                float distance = Vector2.Distance(_circle.Centre, node.Position);
+
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closest = node;
+                }
+            }
+
+            return closest;
+        }
+
+        public PathNode GetClosestNode(Vector2 position, List<PathNode> nodes)
+        {
+            PathNode closest = nodes[0];
+
+            float closestDistance = Vector2.Distance(position, closest.Position);
+
+            foreach (PathNode node in nodes)
+            {
+                float distance = Vector2.Distance(position, node.Position);
+
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closest = node;
+                }
+            }
+
+            return closest;
         }
     }
 }
