@@ -137,6 +137,10 @@ namespace BossBattle
             ConnectNodes(11, 8);
             ConnectNodes(8, 2);
 
+            ConnectNodes(4, 8);
+            ConnectNodes(3, 2);
+            
+
 
 
 

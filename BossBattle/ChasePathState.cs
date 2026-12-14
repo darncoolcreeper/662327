@@ -16,6 +16,9 @@ namespace BossBattle
         public List<PathNode> path;
         private int currentNodeIndex;
 
+        public bool PathComplete { get; private set; }
+
+
         public ChasePathState(Enemy enemy, Player player) : base(enemy)
         {
             this.player = player;
@@ -24,7 +27,11 @@ namespace BossBattle
 
         public override void OnUpdate(float seconds)
         {
-            
+
+            if (currentNodeIndex >= path.Count)
+            {
+                PathComplete = true;
+            }
 
             Vector2 direction = targetPoint - Enemy._circle.Centre;
 
@@ -53,12 +60,8 @@ namespace BossBattle
 
         public override void OnEnter()
         {
-            //Rectangle? obstacle = Enemy.GetBlockingObstacle(player);
-
-            //if (obstacle == null)
-            //{
-            //    return;
-            //}
+            
+            PathComplete = false;
             PathNode enemyNode = Enemy.GetClosestNode(Enemy._circle.Centre, Enemy.game.pathNodes);
 
             PathNode playerNode = Enemy.GetClosestNode(player._circle.Centre, Enemy.game.pathNodes);

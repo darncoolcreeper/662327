@@ -23,7 +23,7 @@ namespace BossBattle
 
             graph.AddEdge(chasePath, new DirectPathTransition(enemy, player), chase);
 
-            
+            graph.AddEdge(chasePath, new PathCompleteTransition(chasePath), chase);
 
             _combatFSM = new FiniteStateMachine<EnemyState, IStateTransition>(graph, chase);
         }
