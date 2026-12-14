@@ -76,7 +76,7 @@ namespace BossBattle
             Enemy.ChasePathTarget = targetPoint;
 
 
-            Enemy.game._backgroundColour = Color.DarkRed;
+            //Enemy.game._backgroundColour = Color.DarkRed;
 
             
         }

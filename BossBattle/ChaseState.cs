@@ -30,7 +30,7 @@ namespace BossBattle
 
         public override void OnEnter()
         {
-            Enemy.game._backgroundColour = Color.CornflowerBlue;
+            //Enemy.game._backgroundColour = Color.CornflowerBlue;
         }
     }
 }

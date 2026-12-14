@@ -111,7 +111,7 @@ namespace BossBattle
         public bool HasDirectPathToPlayer(Player player)
         {
 
-            LineSegment sightLine =new LineSegment(_circle.Centre, player._circle.Centre);
+            LineSegment sightLine = new LineSegment(_circle.Centre, player._circle.Centre);
             foreach (Rectangle obstacle in game.obstacles)
             {
                 if (LineIntersectsRectangle(sightLine, obstacle))

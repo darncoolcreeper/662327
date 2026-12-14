@@ -228,6 +228,7 @@ namespace BossBattle
                     {
                         health--;
                     }
+                    
 
 
                     player.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
@@ -270,10 +271,7 @@ namespace BossBattle
                     {
                         _spriteBatch.Draw(textures, obstacles[i], new Rectangle(0, 256, 256, 256), Color.White);
                     }
-                    foreach (PathNode node in pathNodes)
-                    {
-                        _spriteBatch.Draw(_whitePixelTexture, new Rectangle((int)node.Position.X - 3, (int)node.Position.Y - 3, 6, 6), Color.Yellow);
-                    }
+                    
 
 
                     Rectangle r = new Rectangle((int)(player._circle.Centre.X - player._circle.radius), (int)(player._circle.Centre.Y - player._circle.radius), (int)player._circle.radius * 2, (int)player._circle.radius * 2);
@@ -296,11 +294,19 @@ namespace BossBattle
 
                     _spriteBatch.Draw(_whitePixelTexture, fillRect, Color.Red);
 
-                    foreach (PathNode node in pathNodes)
+
+                    //show edges of the path graph if the player presses 9
+
+                    if (Keyboard.GetState().IsKeyDown(Keys.D9))
                     {
-                        foreach ((PathEdge edge, PathNode neighbour) in PathGraph.GetEdges(node))
+                        DrawLine(enemy._circle.Centre, player._circle.Centre, Color.Red, 3f);
+                        foreach (PathNode node in pathNodes)
                         {
-                            DrawLine(node.Position, neighbour.Position, Color.Yellow);
+                            _spriteBatch.Draw(_whitePixelTexture, new Rectangle((int)node.Position.X - 3, (int)node.Position.Y - 3, 6, 6), Color.Yellow);
+                            foreach ((PathEdge edge, PathNode neighbour) in PathGraph.GetEdges(node))
+                            {
+                                DrawLine(node.Position, neighbour.Position, Color.Yellow);
+                            }
                         }
                     }
 
