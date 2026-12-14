@@ -10,9 +10,11 @@ namespace BossBattle
     public class CombatState : EnemyState
     {
         private FiniteStateMachine<EnemyState, IStateTransition> _combatFSM;
-
+        private float shootTimer;
+        public Player player;
         public CombatState(Enemy enemy, Player player) : base(enemy)
         {
+            this.player = player;
             ChaseState chase = new ChaseState(enemy, player);
 
             ChasePathState chasePath = new ChasePathState(enemy, player);
@@ -30,6 +32,13 @@ namespace BossBattle
 
         public override void OnUpdate(float seconds)
         {
+            shootTimer += seconds;
+
+            if (shootTimer >= 1f)
+            {
+                Enemy.Shoot(player);
+                shootTimer = 0f;
+            }
             _combatFSM.Update(seconds);
         }
     }

@@ -21,6 +21,7 @@ namespace BossBattle
         public Vector2 ChasePathTarget { get; set; }
         public Game1 game;
 
+        public float shootTimer;
         public List<PathNode> FindPath(PathNode start, PathNode goal)
         {
             List<PathNode> path = new();
@@ -76,10 +77,11 @@ namespace BossBattle
 
 
 
-
+        public Vector2 position;
         public Enemy(Vector2 position, Player player, Game1 game)
         {
             this.game = game;
+            this.position = position;
             _circle = new Circle(position, 20);
 
 
@@ -239,6 +241,19 @@ namespace BossBattle
             }
 
             return closest;
+        }
+
+        public void Shoot(Player player)
+        {
+            Vector2 direction = player._circle.Centre - _circle.Centre;
+
+            if (direction != Vector2.Zero)
+            {
+                direction.Normalize();
+            }
+
+            game.Bullets.Add(new Bullet(_circle.Centre, direction * 300f));
+            Game1.score++;
         }
     }
 }

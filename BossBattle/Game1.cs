@@ -35,6 +35,10 @@ namespace BossBattle
         public List<PathNode> pathNodes;
 
         public SparseGraph<PathNode, PathEdge> PathGraph;
+
+        public List<Bullet> Bullets = new();
+        public Rectangle playerRect;
+        public static int score = 0;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -53,6 +57,13 @@ namespace BossBattle
 
             player = new Player(new Vector2(100, 100));
             enemy = new Enemy(new Vector2(300, 300), player, this);
+
+            playerRect =
+            new Rectangle(
+            (int)(player._circle.Centre.X - player._circle.radius),
+            (int)(player._circle.Centre.Y - player._circle.radius),
+            (int)player._circle.radius * 2,
+            (int)player._circle.radius * 2);
 
             obstacles = new List<Rectangle>
             {
@@ -228,13 +239,54 @@ namespace BossBattle
                     {
                         health--;
                     }
-                    
+                    if(health <= 0)
+                    {
+                        _sceneManager.ChangeScene(new GameOverScreen(this, score));
 
+
+                        //reset player and enemy positions
+                        player = new Player(new Vector2(100, 100));
+                        enemy = new Enemy(new Vector2(300, 300), player, this);
+
+                        health = 100;
+                        score = 0;
+                    }
+                    
 
                     player.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
                     enemy.Update(player, (float)gameTime.ElapsedGameTime.TotalSeconds);
-                    
 
+                    playerRect.X = (int)(player._circle.Centre.X - player._circle.radius);
+                    playerRect.Y = (int)(player._circle.Centre.Y - player._circle.radius);
+
+                    foreach (Bullet bullet in Bullets)
+                    {
+                        bullet.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+                    }
+                    for (int i = Bullets.Count - 1; i >= 0; i--)
+                    {
+                        bool removeBullet = false;
+
+                        foreach (Rectangle obstacle in obstacles)
+                        {
+                            if (obstacle.Contains(Bullets[i].Position))
+                            {
+                                removeBullet = true;
+                                break;
+                            }
+                        }
+
+                        if (playerRect.Contains(Bullets[i].Position))
+                        {
+                            removeBullet = true;
+                            health -= 10;
+                        }
+
+                        if (removeBullet)
+                        {
+                            Bullets.RemoveAt(i);
+                        }
+                    }
 
                     base.Update(gameTime);
 
@@ -309,7 +361,11 @@ namespace BossBattle
                             }
                         }
                     }
-
+                    foreach (Bullet bullet in Bullets)
+                    {
+                        _spriteBatch.Draw(_whitePixelTexture, new Rectangle((int)bullet.Position.X - 3, (int)bullet.Position.Y - 3, 6, 6), Color.Yellow);
+                    }
+                    _spriteBatch.Draw(_whitePixelTexture, playerRect, Color.Blue);
 
                     _spriteBatch.End();
                     base.Draw(gameTime);
