@@ -314,6 +314,9 @@ namespace BossBattle
                 case GameOverScreen gameOverScene:
                     gameOverScene.Draw(gameTime, _spriteBatch);
                     break;
+                case PauseScene pauseScene:
+                    pauseScene.Draw(gameTime, _spriteBatch);
+                    break;
                 default:
                     GraphicsDevice.Clear(_backgroundColour);
 
@@ -365,7 +368,7 @@ namespace BossBattle
                     {
                         _spriteBatch.Draw(_whitePixelTexture, new Rectangle((int)bullet.Position.X - 3, (int)bullet.Position.Y - 3, 6, 6), Color.Yellow);
                     }
-                    _spriteBatch.Draw(_whitePixelTexture, playerRect, Color.Blue);
+                    //_spriteBatch.Draw(_whitePixelTexture, playerRect, Color.Blue);
 
                     _spriteBatch.End();
                     base.Draw(gameTime);
